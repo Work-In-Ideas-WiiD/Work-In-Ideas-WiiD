@@ -548,7 +548,7 @@ var dt=f.querySelector('[name=data_hora]');if(dt){var n=new Date();n.setMinutes(
 f.addEventListener('submit',function(e){e.preventDefault();
 var fd=new FormData(f),d=Object.fromEntries(fd);d.tipo=fd.getAll('tipo');d.consentimento=!!fd.get('consentimento');d.origem=location.pathname;
 var btn=f.querySelector('[type=submit]'),txt=btn.innerHTML;btn.disabled=true;btn.textContent='Agendando…';
-fetch(window.WIID_API||'https://wiid-api.vercel.app/api/agendar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||!j.ok){var er=new Error(j.error||'');er.user=r.status<500;throw er;}});}).then(function(){
+fetch(window.WIID_API||'https://wiid-nova-home.vercel.app/api/agendar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||!j.ok){var er=new Error(j.error||'');er.user=r.status<500;throw er;}});}).then(function(){
 f.innerHTML='<p role="status" style="font-size:20px;color:#fff">Consulta marcada! Você recebe o convite do Google Meet no e-mail informado.</p>';
 window.dataLayer&&window.dataLayer.push({event:'agendamento_enviado'});
 }).catch(function(err){btn.disabled=false;btn.innerHTML=txt;

@@ -23,5 +23,8 @@
   "license": "UNLICENSED",
   "devDependencies": {
     "vite": "^6.2.0"
+  },
+  "dependencies": {
+    "googleapis": "^191.0.0"
   }
 }

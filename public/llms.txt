@@ -1,31 +1,45 @@
-# Work in Ideas (WiiD)
+# WiiD - Work in Ideas
 
-> Fábrica de software sob medida, desenvolvimento de aplicativos móveis (iOS e Android), sistemas web corporativos, lojas virtuais (e-commerce) e squads ágeis de desenvolvimento de software com sede em Goiânia/GO.
+> Empresa de tecnologia e desenvolvimento de software de Goiânia (GO), fundada em 2011. Monta squads ágeis e equipes de programadores dedicadas para criar sistemas, aplicativos e agentes de inteligência artificial sob medida, para empresas de todo o Brasil.
 
-## Sobre a Empresa
-- **Nome:** Work in Ideas (WiiD)
-- **Segmento:** Desenvolvimento de Software e Negócios Digitais
-- **Slogan:** We are makers
-- **Localização:** Rua 137, nº 556 Qd. 50, Lt. 01 - 1º andar, Sala 101 - Ed. Alvorada - Setor Marista, Goiânia - GO, CEP 74170-120
-- **Contato:** (62) 98339-8612 | contato@wi-id.com
-- **Horário de Atendimento:** Segunda à Sexta das 09h às 18h
-- **Redes Sociais:** Instagram (@workinideas), LinkedIn, Facebook
+## Fatos
+- Fundação: 2011, em Goiânia (GO). Sede: Rua 137, nº 556, Ed. Alvorada, Sala 101, Setor Marista, Goiânia/GO, CEP 74170-120.
+- Mais de 100 projetos entregues para mais de 40 empresas e instituições, incluindo mais de 10 bancos digitais.
+- Setores: fintech e bancos digitais, saúde, educação e empresas em geral.
+- Diretores: Wanderson Oliveira (Diretor Administrativo), Murillo Barbosa (Diretor Comercial) e Charles Egidio (Diretor Técnico e Inovação).
+- Usa inteligência artificial nos processos de produção e administrativos. Realizadora do NASA Space Apps Challenge em Goiânia.
+- Avaliação no Google: 5,0 estrelas.
 
-## Serviços Especializados
-- **Desenvolvimento de Websites:** Sites institucionais exclusivos, responsivos e otimizados para Core Web Vitals, SEO e alta conversão.
-- **Sistemas Web Sob Medida:** Engenharia de software personalizada, ERPs, CRMs, automação de fluxos operacionais e dashboards escaláveis.
-- **Aplicativos Mobile:** Aplicativos nativos e híbridos para smartphones iOS e Android, com foco em usabilidade, segurança e alta performance.
-- **Lojas Virtuais (E-commerce):** Plataformas de comércio eletrônico com checkout transparente, integrações de pagamento e frete automatizados.
-- **Equipe Técnica & Squads Ágeis:** Alocação de squads multidisciplinares de desenvolvedores, analistas de QA, designers de UI/UX e líderes técnicos.
+## Serviços
+- Squads ágeis e equipes de programadores dedicadas
+- ERPs e CRMs customizados
+- Plataformas e portais web
+- Agentes de IA para automação empresarial, administrativa e de produção
+- Aplicativos iOS e Android
 
-## Páginas Principais
-- [Início](https://wi-id.com/): Visão geral da empresa, modelo de entrega em 4 etapas (Análise, Modelagem, Desenvolvimento, Evolução), catálogo de serviços e clientes.
-- [Serviços](https://wi-id.com/servicos/): Catálogo geral de soluções em engenharia de software e tecnologia.
-- [Criação de Sites](https://wi-id.com/servicos/desenvolvimento-web/): Desenvolvimento de websites profissionais e landing pages exclusivas.
-- [Sistemas Web Sob Medida](https://wi-id.com/servicos/sistemas-web/): Desenvolvimento de sistemas corporativos, plataformas web e integrações de API.
-- [Aplicativos Mobile](https://wi-id.com/servicos/aplicativos-mobile/): Desenvolvimento de aplicativos para smartphone (iOS e Android).
-- [Lojas Virtuais](https://wi-id.com/servicos/ecommerce/): Criação e desenvolvimento de e-commerces de alta conversão e segurança.
-- [Squads Ágeis & Equipe Técnica](https://wi-id.com/servicos/outsourcing/): Alocação de desenvolvedores e squads de sustentação técnica sob medida.
-- [Projetos & Portfólio](https://wi-id.com/projetos/): Casos de sucesso, portfólio 2026 e clientes atendidos como Localiza, Jeitto e Sapore.
-- [Sobre Nós](https://wi-id.com/sobre/): História da Work in Ideas, cultura maker, equipe e manifesto institucional.
-- [Contato & Orçamento](https://wi-id.com/contato/): Canais diretos de atendimento via WhatsApp, formulário e localização no Setor Marista, Goiânia/GO.
+## Como contratar
+- Consulta técnica gratuita, agendada pelo site.
+- Modelos: escopo fechado (prazo e valor definidos) ou squad dedicado (mensal ou por sprint).
+- Código e design são 100% do cliente. NDA antes do início do projeto.
+
+## Contato
+- E-mail: contato@wi-id.com
+- WhatsApp: +55 62 98339-8612
+- Site: https://wi-id.com
+
+## Páginas de serviços
+
+- [Desenvolvimento de software sob medida](https://wi-id.com/servicos/): Sites, sistemas web, aplicativos iOS e Android, lojas virtuais e squads ágeis sob medida. Empresa de software em Goiânia desde 2011. Consulta gratuita.
+- [Criação de sites e landing pages](https://wi-id.com/servicos/desenvolvimento-web/): Criação de sites e landing pages em Goiânia com design exclusivo, carregamento rápido e SEO técnico para gerar mais contatos. Consulta gratuita.
+- [Desenvolvimento de sistemas web sob medida](https://wi-id.com/servicos/sistemas-web/): Desenvolvimento de sistemas web sob medida em Goiânia: ERPs, CRMs, portais e dashboards integrados ao que sua empresa já usa. Consulta gratuita.
+- [Desenvolvimento de aplicativos iOS e Android](https://wi-id.com/servicos/aplicativos-mobile/): Desenvolvimento de aplicativos iOS e Android em Goiânia: apps sob medida, com funcionamento offline, notificações e publicação nas lojas. Consulta gratuita.
+- [Criação de loja virtual e e-commerce](https://wi-id.com/servicos/ecommerce/): Criação de loja virtual em Goiânia: checkout rápido, Pix, cartão e boleto, frete automático e SEO de produtos para vender mais. Consulta gratuita.
+- [Squads ágeis e alocação de desenvolvedores](https://wi-id.com/servicos/outsourcing/): Outsourcing de desenvolvimento de software: squads ágeis com desenvolvedores sêniores, QA, design e tech lead dedicados ao seu projeto. Início em poucos dias.
+- [Agentes de IA e automação](https://wi-id.com/agentes-ia/): Agentes de IA sob medida para atendimento, triagem e rotinas administrativas, integrados aos seus sistemas e com supervisão humana. Consulta gratuita.
+
+## Outras páginas
+
+- [Projetos](https://wi-id.com/projetos/): Cases de aplicativos, sistemas, bancos digitais e sites desenvolvidos pela WiiD para mais de 40 empresas. Conheça projetos reais que estão no ar.
+- [Sobre](https://wi-id.com/sobre/): Conheça a WiiD (Work in Ideas): empresa de tecnologia de Goiânia que desde 2011 desenvolve sistemas, apps e plataformas sob medida para mais de 40 empresas.
+- [Contato](https://wi-id.com/contato/): Fale com a WiiD: agende uma consulta técnica gratuita ou chame no WhatsApp (62) 98339-8612. Setor Marista, Goiânia, atendendo todo o Brasil.
+- [Política de Privacidade](https://wi-id.com/politica-de-privacidade/): Saiba como a WiiD coleta, usa e protege os seus dados pessoais no site e nos canais de contato, de acordo com a LGPD, e como exercer os seus direitos.

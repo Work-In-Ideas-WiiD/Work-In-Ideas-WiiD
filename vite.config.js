@@ -20,6 +20,8 @@ export default defineConfig({
         projetos: resolve(__dirname, 'projetos/index.html'),
         sobre: resolve(__dirname, 'sobre/index.html'),
         contato: resolve(__dirname, 'contato/index.html'),
+        agentesIa: resolve(__dirname, 'agentes-ia/index.html'),
+        privacidade: resolve(__dirname, 'politica-de-privacidade/index.html'),
       },
     },
   },

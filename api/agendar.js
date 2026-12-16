@@ -19,6 +19,24 @@ function limited(ip) {
 
 const clean = (v, max = 200) => String(v ?? '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max);
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// Aceita GOOGLE_SA_JSON (arquivo JSON inteiro) ou GOOGLE_SA_EMAIL + GOOGLE_SA_KEY,
+// tolerando aspas sobrando e "\\n" literais ou quebras de linha reais.
+function credenciais() {
+  let email = process.env.GOOGLE_SA_EMAIL;
+  let key = process.env.GOOGLE_SA_KEY || '';
+  if (process.env.GOOGLE_SA_JSON) {
+    const j = JSON.parse(process.env.GOOGLE_SA_JSON.trim());
+    email = j.client_email;
+    key = j.private_key;
+  }
+  key = String(key).trim().replace(/^["']|["']$/g, '').replace(/\\n/g, '\n').replace(/\r/g, '');
+  const corpo = key.replace(/-----[^-]+-----/g, '').replace(/\s+/g, '');
+  if (!key.includes('BEGIN PRIVATE KEY') || corpo.length < 1000) {
+    throw new Error('Chave privada ausente ou incompleta (use o campo private_key do JSON, ou GOOGLE_SA_JSON).');
+  }
+  return { email: (email || '').trim(), key };
+}
+
 const fail = (res, code, error) => res.status(code).json({ ok: false, error });
 
 const ORIGENS = (process.env.ALLOWED_ORIGINS || 'https://wi-id.com,https://www.wi-id.com').split(',').map((s) => s.trim());
@@ -68,9 +86,9 @@ export default async function handler(req, res) {
   const fim = new Date(inicio.getTime() + DURACAO_MIN * 60e3);
 
   try {
-    const key = (process.env.GOOGLE_SA_KEY || '').replace(/\\n/g, '\n');
+    const { email: saEmail, key } = credenciais();
     const auth = new google.auth.JWT({
-      email: process.env.GOOGLE_SA_EMAIL,
+      email: saEmail,
       key,
       scopes: ['https://www.googleapis.com/auth/calendar', 'https://www.googleapis.com/auth/gmail.send'],
       subject: CALENDAR_OWNER, // delegação em todo o domínio (Google Workspace)

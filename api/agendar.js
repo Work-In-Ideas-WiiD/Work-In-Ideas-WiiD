@@ -66,6 +66,7 @@ export default async function handler(req, res) {
   const email = clean(d.email, 160);
   const momento = clean(d.momento);
   const origem = clean(d.origem, 200);
+  const visitou = (Array.isArray(d.visitou) ? d.visitou : []).slice(0, 10).map((x) => clean(x, 60)).filter(Boolean);
   const tipo = (Array.isArray(d.tipo) ? d.tipo : []).map((t) => clean(t, 40)).filter((t) => TIPOS.includes(t));
   const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(clean(d.data_hora, 30));
 
@@ -107,7 +108,7 @@ export default async function handler(req, res) {
       sendUpdates: 'all',
       requestBody: {
         summary: `Consulta técnica WiiD · ${nome}`,
-        description: `Tipo: ${tipo.join(', ') || '—'}\nMomento: ${momento}\nWhatsApp: ${whatsapp}\nE-mail: ${email}\nOrigem: ${origem || '—'}`,
+        description: `Tipo: ${tipo.join(', ') || '—'}\nMomento: ${momento}\nWhatsApp: ${whatsapp}\nE-mail: ${email}\nOrigem: ${origem || '—'}\nSoluções visitadas: ${visitou.join(', ') || '—'}`,
         start: { dateTime: inicio.toISOString(), timeZone: 'America/Sao_Paulo' },
         end: { dateTime: fim.toISOString(), timeZone: 'America/Sao_Paulo' },
         attendees: [{ email, displayName: nome }],
@@ -122,7 +123,7 @@ export default async function handler(req, res) {
 
     const linhas = [
       ['Nome', nome], ['WhatsApp', whatsapp], ['E-mail', email], ['Tipo de projeto', tipo.join(', ') || '—'],
-      ['Momento', momento], ['Consulta', quando], ['Meet', meet || '—'], ['Página de origem', origem || '—'],
+      ['Momento', momento], ['Consulta', quando], ['Meet', meet || '—'], ['Página de origem', origem || '—'], ['Soluções visitadas no site', visitou.join(', ') || '—'],
       ['Consentimento (Política de Privacidade)', `aceito em ${consentimentoEm} · IP ${ip}`],
     ];
     const html = `<h2>Nova consulta agendada pelo site</h2><table cellpadding="6">${linhas.map(([k, v]) => `<tr><td><b>${k}</b></td><td>${esc(String(v))}</td></tr>`).join('')}</table>`;

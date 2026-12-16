@@ -546,14 +546,37 @@ document.addEventListener('toggle',function(e){var d=e.target;if(!d.classList||!
 f.id=f.id||'form-agendamento';
 var dt=f.querySelector('[name=data_hora]');if(dt){var n=new Date();n.setMinutes(n.getMinutes()-n.getTimezoneOffset()+30);dt.min=n.toISOString().slice(0,16);}
 f.addEventListener('submit',function(e){e.preventDefault();
-var fd=new FormData(f),d=Object.fromEntries(fd);d.tipo=fd.getAll('tipo');d.consentimento=!!fd.get('consentimento');d.origem=location.pathname;
+var fd=new FormData(f),d=Object.fromEntries(fd);d.tipo=fd.getAll('tipo');d.consentimento=!!fd.get('consentimento');d.origem=location.pathname;try{d.visitou=JSON.parse(sessionStorage.getItem('wiid-visitou')||'[]');}catch(x){d.visitou=[];}
 var btn=f.querySelector('[type=submit]'),txt=btn.innerHTML;btn.disabled=true;btn.textContent='Agendando…';
 fetch(window.WIID_API||'https://wiid-nova-home.vercel.app/api/agendar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||!j.ok){var er=new Error(j.error||'');er.user=r.status<500;throw er;}});}).then(function(){
 f.innerHTML='<p role="status" style="font-size:20px;color:#fff">Consulta marcada! Você recebe o convite do Google Meet no e-mail informado.</p>';
-window.dataLayer&&window.dataLayer.push({event:'agendamento_enviado'});
+window.wiidTrack&&wiidTrack('agendamento_enviado',{page_path:location.pathname});
 }).catch(function(err){btn.disabled=false;btn.innerHTML=txt;
 alert(err.user&&err.message?err.message:'Não foi possível agendar agora. Fale com a gente pelo WhatsApp: (62) 98339-8612.');});
 });});})();
+</script>
+<script>
+(function(){var ID='G-YNVXYCLB2Z';
+function load(){if(window.__wiidGA)return;window.__wiidGA=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',ID);}
+window.wiidTrack=function(n,p){if(window.gtag)gtag('event',n,p||{});};
+try{if(localStorage.getItem('wiid-lgpd')==='todos')load();}catch(e){}
+(function(){var P=/^\/(servicos\/(desenvolvimento-web|sistemas-web|aplicativos-mobile|ecommerce|outsourcing)|agentes-ia)\/?$/.exec(location.pathname);if(!P)return;
+var N={'desenvolvimento-web':'Criação de sites','sistemas-web':'Sistemas web (ERP e plataformas)','aplicativos-mobile':'Aplicativos mobile','ecommerce':'Lojas virtuais','outsourcing':'Squads ágeis','agentes-ia':'Agentes de IA'},n=N[P[2]||P[1]];
+try{var v=JSON.parse(sessionStorage.getItem('wiid-visitou')||'[]');if(v.indexOf(n)<0){v.push(n);sessionStorage.setItem('wiid-visitou',JSON.stringify(v));}}catch(e){}
+wiidTrack('solucao_view',{solucao:n,page_path:location.pathname});})();
+document.addEventListener('change',function(e){var i=e.target;if(!i||!i.closest||!i.closest('#contato form'))return;
+if(i.name==='tipo')wiidTrack('form_tipo_projeto',{tipo:i.value,selecionado:i.checked?'sim':'nao',page_path:location.pathname});
+else if(i.name==='momento')wiidTrack('form_momento_projeto',{momento:i.value,page_path:location.pathname});});
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-lgpd="todos"]');if(t)load();
+var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
+var m=/^\/(servicos\/(desenvolvimento-web|sistemas-web|aplicativos-mobile|ecommerce|outsourcing)|agentes-ia)\/?$/.exec(h.split('#')[0].split('?')[0]);
+if(m){var N={'desenvolvimento-web':'Criação de sites','sistemas-web':'Sistemas web','aplicativos-mobile':'Aplicativos mobile','ecommerce':'Lojas virtuais','outsourcing':'Squads ágeis','agentes-ia':'Agentes de IA'};
+var loc=a.closest('#solucoes')?'cards_solucoes':a.closest('header')?'menu':a.closest('footer')?'rodape':'conteudo';
+wiidTrack('solucao_click',{solucao:N[m[2]||m[1]],local:loc,page_path:location.pathname});}
+else if(h==='#solucoes'||h==='/servicos/'||h==='/servicos')wiidTrack('solucoes_menu_click',{page_path:location.pathname});
+if(h.indexOf('wa.me/')>-1)wiidTrack('whatsapp_click',{link_url:h,page_path:location.pathname});
+else if(/portfolio-wiid-2026\.pdf/.test(h))wiidTrack('portfolio_download',{page_path:location.pathname});});
+})();
 </script>
 </body>
 </html>
